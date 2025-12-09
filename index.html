@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>بازی جادوگر ضرب و تقسیم</title>
+<meta name="teacher-info" content="مدرسه: سلمان فارسی | معلم: امیر مولودزاده" />
+<style>
+  body { font-family: sans-serif; background:#f7f7f7; padding:20px; text-align:center; }
+  #infoCard {
+    margin:12px auto; padding:14px; max-width:260px;
+    background:linear-gradient(135deg,#ffdf7e,#ffa6a6);
+    color:#2d2d2d; font-size:1rem; font-weight:700;
+    border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,0.15);
+  }
+  #gameBox {
+    background:white; padding:20px; border-radius:16px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1); margin-top:20px;
+  }
+  button { padding:10px 18px; border:none; background:#6a5acd; color:white; border-radius:12px; font-size:1rem; }
+  input { padding:8px; border-radius:10px; border:1px solid #bbb; width:120px; text-align:center; font-size:1.1rem; }
+</style>
+</head>
+<body>
+
+<div id="infoCard">
+🏫 مدرسه: سلمان فارسی<br>
+👨‍🏫 معلم: امیر مولودزاده
+</div>
+
+<h2>🎮 جادوگر ضرب و تقسیم</h2>
+
+<div id="gameBox">
+  <div id="question" style="font-size:1.4rem; margin-bottom:12px;">سؤال؟</div>
+
+  <input id="answer" type="number" placeholder="پاسخ..." />
+  <br><br>
+  <button onclick="checkAnswer()">ثبت پاسخ</button>
+
+  <div style="margin-top:20px; font-size:1.2rem;">
+    ⏳ زمان: <span id="timer">10</span>
+  </div>
+
+  <div style="margin-top:12px; font-size:1.2rem;">
+    💎 کریستال‌ها: <span id="crystals">0</span>
+  </div>
+</div>
+
+<script>
+let correctAnswer = 0;
+let timerInterval = null;
+let timeLeft = 10;
+let crystals = 0;
+let questionActive = false;
+
+function newQuestion(){
+  const a = Math.floor(Math.random()*10)+1;
+  const b = Math.floor(Math.random()*10)+1;
+  const op = Math.random() < 0.5 ? "×" : "÷";
+
+  if(op === "×"){
+    correctAnswer = a * b;
+    question.textContent = a + " × " + b + " = ?";
+  } else {
+    const mul = a * b;
+    correctAnswer = a;
+    question.textContent = mul + " ÷ " + b + " = ?";
+  }
+
+  answer.value = "";
+  startTimer();
+  questionActive = true;
+}
+
+function startTimer(){
+  clearInterval(timerInterval);
+  timeLeft = 10;
+  timer.textContent = timeLeft;
+
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    timer.textContent = timeLeft;
+
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      alert("⏳ زمان تمام شد! ۱ کریستال از دست دادی.");
+      crystals = Math.max(0, crystals - 1);
+      updateCrystals();
+      setTimeout(newQuestion, 400);
+    }
+  },1000);
+}
+
+function updateCrystals(){
+  document.getElementById("crystals").textContent = crystals;
+}
+
+function checkAnswer(){
+  if(!questionActive){ return; }
+
+  clearInterval(timerInterval);
+  const ans = Number(answer.value);
+
+  if(ans === correctAnswer){
+    crystals += 2;
+    alert("آفرین! ۲ کریستال گرفتی ✨");
+  } else {
+    crystals = Math.max(0, crystals - 1);
+    alert("اشتباه شد! ۱ کریستال از دست دادی.");
+  }
+
+  updateCrystals();
+  questionActive = false;
+  setTimeout(newQuestion, 400);
+}
+
+window.onload = newQuestion;
+</script>
+
+</body>
+</html>
